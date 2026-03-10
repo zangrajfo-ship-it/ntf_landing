@@ -1,0 +1,81 @@
+---
+// No props needed — nav is always the same
+---
+
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <img src="/logo.png" alt="NTF Gradbeništvo logo" />
+    <div class="nav-brand-text">
+      <strong>NTF Gradbeništvo</strong>
+      <span>Maribor in okolica</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#storitve">Storitve</a></li>
+    <li><a href="#proces">Proces</a></li>
+    <li><a href="#zakaj">Zakaj NTF</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+
+  <a href="tel:040200157" class="nav-cta">☎ Pokliči nas</a>
+</nav>
+
+<style>
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--light);
+    padding: 0 20px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow .2s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-brand img {
+    height: 38px; width: 38px; object-fit: contain;
+  }
+  .nav-brand-text { display: flex; flex-direction: column; }
+  .nav-brand-text strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 800;
+    color: var(--navy); letter-spacing: -.3px;
+  }
+  .nav-brand-text span {
+    font-size: 10px; color: var(--muted);
+    letter-spacing: .3px; text-transform: uppercase;
+  }
+
+  .nav-links { display: none; list-style: none; gap: 28px; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--orange); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 9px 18px; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+    transition: background .15s, transform .1s;
+  }
+  .nav-cta:hover  { background: #c95e00; }
+  .nav-cta:active { transform: scale(.97); }
+
+  @media (min-width: 900px) {
+    nav { padding: 0 48px; }
+    .nav-links { display: flex; }
+  }
+</style>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav')?.classList.toggle('scrolled', window.scrollY > 10);
+  });
+</script>

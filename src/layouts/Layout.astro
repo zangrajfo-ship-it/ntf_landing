@@ -1,0 +1,83 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'NTF Gradbeništvo – Prenove in urejanje okolja, Maribor',
+  description = 'Od notranje adaptacije do tlakov in teras — NTF Gradbeništvo opravi vse z natančnostjo in zanesljivostjo. Maribor in okolica.',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="/logo.png" />
+</head>
+<body>
+
+  <slot />  <!-- page content rendered here -->
+
+  <footer>
+    <div class="footer-brand">NTF Gradbeništvo</div>
+    <div class="footer-sub">Notranje prenove in zunanje ureditve okolice · Maribor</div>
+    <div class="footer-links">
+      <a href="tel:040200157">040 200 157</a>
+      <a href="mailto:info.ntf.gradbenistvo@gmail.com">E-pošta</a>
+      <a href="https://facebook.com/NTF-Gradbeništvo" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="footer-copy">© 2025 NTF Gradbeništvo. Vse pravice pridržane.</div>
+  </footer>
+
+</body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>
+
+<style>
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,.6);
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: #fff; margin-bottom: 6px;
+  }
+  .footer-sub  { font-size: 12px; margin-bottom: 16px; }
+  .footer-links {
+    display: flex; justify-content: center;
+    gap: 16px; margin-bottom: 20px;
+  }
+  .footer-links a {
+    font-size: 13px; color: rgba(255,255,255,.5);
+    text-decoration: none;
+  }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,.3); }
+</style>
+
+<script>
+  // Scroll-reveal — runs once after page loads
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>

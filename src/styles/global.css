@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:        #ffffff;
+  --off:          #f4f5f7;
+  --light:        #eaecf0;
+  --mid:          #c8cdd6;
+  --text:         #1a1e27;
+  --muted:        #5a6070;
+  --dark:         #141820;
+  --panel:        #1c2132;
+  --navy:         #1e2b4a;
+  --orange:       #e8700a;
+  --orange-light: #fff0e3;
+  --r:            14px;
+  --rs:           8px;
+}
+
+html  { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+/* ── Shared section helpers ── */
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 10px;
+}
+.section-title {
+  font-size: clamp(22px, 6vw, 32px); font-weight: 800;
+  color: var(--navy); margin-bottom: 14px; letter-spacing: -.3px;
+}
+.section-sub {
+  font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 520px;
+}
+
+/* ── Reveal animation ── */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in  { opacity: 1; transform: none; }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: var(--orange); color: #fff;
+  padding: 13px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  display: inline-block; transition: background .15s;
+}
+.btn-primary:hover { background: #c95e00; }
+
+.btn-secondary {
+  background: var(--off); color: var(--navy);
+  padding: 13px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  border: 1.5px solid var(--light); display: inline-block; transition: background .15s;
+}
+.btn-secondary:hover { background: var(--light); }
